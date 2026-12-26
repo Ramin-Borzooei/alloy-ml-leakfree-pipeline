@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+conda-env/
+
+# Data files (keep directory structure, ignore large downloaded raw data)
+data/*.csv
+data/*.json
+data/*.xlsx
+!data/.gitkeep
+
+# Generated outputs & model artifacts
+results/*.csv
+results/*.json
+results/*.joblib
+results/*.pkl
+!results/.gitkeep
+
+# Figures (uncomment below if you want to commit generated figures to README)
+# figures/*.png
+!figures/.gitkeep
+
+# Testing & linting caches
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.ipynb_checkpoints/

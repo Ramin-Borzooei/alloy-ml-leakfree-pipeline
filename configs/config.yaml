@@ -1,0 +1,92 @@
+# Configuration for Leak-Free Alloy Property Prediction ML Pipeline
+
+project:
+  name: "alloy-ml-leakfree-pipeline"
+  random_state: 42
+
+data:
+  # Supported sources: "matbench_steels" (via matminer) or "csv"
+  source: "matbench_steels"
+  csv_path: "data/steel_strength.csv"
+  cache_path: "data/matbench_steels_cached.csv"
+  formula_col: "formula"
+  target_col: "yield strength"
+  target_unit: "MPa"
+  # Optional explicit element columns when source == "csv" and no formula column exists
+  # Leave empty to auto-detect standard element columns (e.g., c, mn, si, cr, ni, mo, v, ...)
+  element_cols: []
+  # Whether CSV elemental columns are in wt.% (true) or atomic fraction (false)
+  input_is_wt_pct: true
+  # Remove exact duplicate formula + target rows or average identical compositions
+  deduplicate_strategy: "mean"  # "mean" | "drop_duplicates" | "none"
+
+features:
+  include_raw_elements: true
+  include_physics_descriptors: true
+  include_steel_metallurgy: true
+  # Drop near-constant features inside the training pipeline
+  variance_threshold: 0.0
+  # Optional correlation pruning threshold fit ONLY on training folds (null to disable)
+  correlation_threshold: 0.98
+
+validation:
+  n_splits: 5
+  # Grouping strategy: "rounded_composition" | "kmeans_clusters"
+  group_strategy: "rounded_composition"
+  # Rounding precision (decimals) for "rounded_composition" grouping
+  rounding_decimals: 1
+  # Number of composition clusters if group_strategy == "kmeans_clusters"
+  n_clusters: 25
+  # Use StratifiedGroupKFold (binned target quantiles) to balance yield strength across folds
+  stratify_groups: true
+  n_target_bins: 5
+  # Also run naive random KFold solely to quantify the optimistic leakage gap
+  compare_with_random_cv: true
+
+models:
+  run_dummy: true
+  run_ridge: true
+  run_random_forest: true
+  run_xgboost: true
+  run_lightgbm: true
+
+  ridge:
+    alpha: 1.0
+
+  random_forest:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_leaf: 2
+    n_jobs: -1
+
+  xgboost:
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    n_jobs: -1
+
+  lightgbm:
+    n_estimators: 300
+    max_depth: 5
+    num_leaves: 15
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_samples: 10
+    n_jobs: -1
+    verbose: -1
+
+interpretability:
+  enabled: true
+  # Model name to explain with SHAP ("auto" picks best leak-free CV tree model)
+  target_model: "auto"
+  max_display: 15
+  dpi: 300
+
+paths:
+  figures_dir: "figures"
+  results_dir: "results"
