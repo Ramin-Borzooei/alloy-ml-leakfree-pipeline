@@ -153,13 +153,13 @@ Evaluated on **312 unique experimental steel alloys** (32 engineered features; 3
 
 ### Diagnostic & Interpretability Figures
 
-[figures/cv_comparison.png]
+![CV Comparison](figures/cv_comparison.png)
 
-[figures/parity_best_model.png]
+![Parity Plot — LightGBM](figures/parity_best_model.png)
 
 | Global SHAP Importance | Directional SHAP Beeswarm |
 | :---: | :---: |
-| [figures/shap_importance_bar.png] | [figures/shap_beeswarm.png] |
+| ![SHAP Bar](figures/shap_importance_bar.png) | ![SHAP Beeswarm](figures/shap_beeswarm.png) |
 
 ---
 
